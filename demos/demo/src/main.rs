@@ -75,7 +75,7 @@ impl eframe::App for MyApp {
                         ui.label("Vertical panel layout demo.");
                     },
                     |ui| {
-                        egui::widgets::global_theme_preference_switch(ui);
+                        egui::widgets::global_theme_preference_buttons(ui);
                     },
                 );
             });
@@ -85,7 +85,7 @@ impl eframe::App for MyApp {
             .default_size(150.0)
             .show(ui, |ui| {
                 self.vertical_stack
-                    .id_salt(ui.id().with("vertical_stack"))
+                    .id_salt(ui.scope_id().with("vertical_stack"))
                     .body(ui, {
                         |body| {
                             for (panel_index, enabled) in self

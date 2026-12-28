@@ -35,7 +35,7 @@ use egui::{Color32, CornerRadius, Id, PointerButton, Rect, ScrollArea, Sense, St
 ///     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
 ///         egui::Panel::left("left_panel").show(ui, |ui| {
 ///             self.vertical_stack
-///                 .id_salt(ui.id().with("vertical_stack"))
+///                 .id_salt(ui.scope_id().with("vertical_stack"))
 ///                 .body(ui, |body|{
 ///
 ///                     // Panels can be conditionally added/removed at runtime.
@@ -107,7 +107,7 @@ pub struct VerticalStack {
 impl VerticalStack {
     pub fn new() -> Self {
         Self {
-            id_source: Id::new("vertical_stack"),
+            id_source: Id::unique("vertical_stack"),
             max_height: None,
             min_panel_height: 50.0,
             max_panel_height: None,
@@ -131,7 +131,7 @@ impl VerticalStack {
 
     /// Sets a custom ID salt for the stack.
     pub fn id_salt(&mut self, id: impl Hash + Debug) -> &mut Self {
-        self.id_source = Id::new(id);
+        self.id_source = Id::unique(id);
         self
     }
 
@@ -522,7 +522,7 @@ impl StackBodyBuilder {
     where
         F: FnMut(&mut Ui) + 'static,
     {
-        let id = Id::new(id_salt);
+        let id = Id::unique(id_salt);
         // Box the function and store it for later execution
         self.panels
             .push((id, Box::new(add_contents)));

@@ -18,7 +18,7 @@ impl eframe::App for MyApp {
     fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
         egui::Panel::left("left_panel").show(ui, |ui| {
             self.vertical_stack
-                .id_salt(ui.id().with("vertical_stack"))
+                .id_salt(ui.scope_id().with("vertical_stack"))
                 .body(ui, |body| {
                     body.add_panel("top", |ui| {
                         ui.label("top");

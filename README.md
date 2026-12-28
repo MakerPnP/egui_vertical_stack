@@ -45,6 +45,10 @@ Available under APACHE *or* MIT licenses.
 
 ## Changelog
 
+### 0.6.0
+
+- Add support for egui 0.37.0.
+
 ### 0.5.0
 
 - Add support for egui 0.36.0.
