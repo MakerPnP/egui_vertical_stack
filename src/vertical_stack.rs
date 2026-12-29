@@ -3,6 +3,8 @@ use std::collections::HashMap;
 use std::fmt::Debug;
 use std::hash::Hash;
 
+#[cfg(feature = "layout_debugging")]
+use egui::Stroke;
 use egui::scroll_area::ScrollBarVisibility;
 use egui::{Color32, CornerRadius, Id, PointerButton, Rect, ScrollArea, Sense, StrokeKind, Ui, UiBuilder, Vec2};
 
@@ -316,7 +318,7 @@ impl VerticalStack {
                         CornerRadius::ZERO,
                         Color32::TRANSPARENT,
                         debug_stroke,
-                        StrokeKind::Outside,
+                        StrokeKind::Inside,
                     );
                 }
 
@@ -379,7 +381,7 @@ impl VerticalStack {
                                 CornerRadius::ZERO,
                                 Color32::TRANSPARENT,
                                 debug_stroke,
-                                StrokeKind::Outside,
+                                StrokeKind::Inside,
                             );
                         }
                         panel_ui.set_clip_rect(panel_rect);
@@ -448,7 +450,7 @@ impl VerticalStack {
         {
             // Debug visualization of handle rect to see its exact bounds (can be removed in production)
             let debug_stroke = Stroke::new(1.0, Color32::YELLOW);
-            painter.rect_stroke(rect, 0.0, debug_stroke, StrokeKind::Outside);
+            painter.rect_stroke(rect, 0.0, debug_stroke, StrokeKind::Inside);
         }
 
         // Handle drag start
